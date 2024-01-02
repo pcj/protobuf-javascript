@@ -53,6 +53,11 @@ class FieldDescriptor;
 class OneofDescriptor;
 class FileDescriptor;
 
+// ImportMap is populated by 'M' option, similar but not identical to protoc-gen-go.
+// The format of the option is Mfile.proto=RootURL.
+// For example '--js_out=Mgoogle/protobuf/any.proto=https://jspm.dev/google/protobuf/'
+// translates to
+// `{ import Any } from 'https://jspm.dev/google/protobuf/google/protobuf/any_pb.js';`
 typedef std::map<std::string, std::string> ImportMap;
 
 namespace io {
